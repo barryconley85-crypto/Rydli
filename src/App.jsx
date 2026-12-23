@@ -11,6 +11,7 @@ const sections={
 'Passengers':{table:'passengers',icon:Users,fields:[['first_name','First name','text'],['last_name','Last name','text'],['external_reference','Passenger reference','text'],['guardian_name','Parent / guardian','text'],['guardian_email','Guardian email','email'],['guardian_phone','Guardian phone','tel']],columns:['first_name','last_name','external_reference','status']},
 'Routes & stops':{table:'routes',icon:Route,fields:[['name','Route name','text'],['route_code','Route code','text'],['direction','Direction','select','outbound,inbound']],columns:['name','route_code','direction','active']},
 'Timetables':{table:null,icon:Clock3},
+'Duty allocation':{table:null,icon:Users},
 
 'Live services':{table:'vehicle_positions',icon:MapPin,fields:[],columns:['job_id','latitude','longitude','recorded_at']},
 'Passenger tracking':{table:'vehicle_eta_updates',icon:MapPin,fields:[],columns:['job_id','stop_id','predicted_arrival_at','confidence']},
