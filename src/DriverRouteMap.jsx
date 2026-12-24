@@ -22,3 +22,4 @@ export default function DriverRouteMap({stops=[],position=null,vehicle=null,navi
  {navigationTarget&&<><div className="rydli-drive-bottom"><div><small>ARRIVAL</small><strong>{eta||'--:--'}</strong></div><div><small>TIME LEFT</small><strong>{duration==null?'--':Math.max(1,Math.ceil(duration/60))+' min'}</strong></div><div><small>REMAINING</small><strong>{fmtDistance(distance)}</strong></div></div><div className="rydli-drive-disclaimer">Standard car routing for initial testing only. Not approved for coach or restricted-road navigation.</div></>}
  {!navigationTarget&&<><div className="driver-map-head"><div><b>Route overview</b><small>{vehicle?'Vehicle assigned':'Vehicle profile unavailable'}</small></div><span>IN PORTAL</span></div><div className="driver-map-foot">Purple markers show route stops. Green marker shows your latest GPS position.</div></>}
  </section>
+}
