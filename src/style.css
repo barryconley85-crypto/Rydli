@@ -37,3 +37,25 @@
 .rydli-nav-steps small{font-size:10px;color:#818b9d;white-space:nowrap}
 .rydli-nav-steps .current b{color:#6e5bd0}
 @media(max-width:700px){.rydli-nav-map{height:48vh!important;min-height:280px}.rydli-nav-next strong{font-size:17px}}
+
+/* Driver navigation, full-screen turn-by-turn layout */
+.rydli-navigation-active{position:fixed!important;inset:0!important;z-index:1500!important;margin:0!important;border:0!important;border-radius:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;background:#eef2f6!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+.rydli-drive-top{flex:0 0 auto;background:#111b2c;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 14px;box-shadow:0 4px 14px #101b2d35;z-index:2}
+.rydli-drive-instruction{display:flex;align-items:center;gap:12px;min-height:76px}
+.rydli-drive-back{width:42px;height:42px;flex:0 0 42px;border:1px solid #ffffff40;border-radius:10px;background:#26354b;color:#fff;font-size:27px;line-height:1}
+.rydli-drive-instruction>div{display:grid;gap:4px;min-width:0}
+.rydli-drive-instruction small,.rydli-drive-destination small,.rydli-drive-bottom small{font-size:9px;letter-spacing:1.1px;font-weight:850;color:#aebbd0}
+.rydli-drive-instruction strong{font-size:20px;line-height:1.2;color:#fff}
+.rydli-drive-instruction span{font-size:12px;color:#d3dbea}
+.rydli-drive-destination{margin:10px 0 0 54px;display:grid;gap:3px}
+.rydli-drive-destination b{font-size:12px;color:#fff}
+.rydli-drive-map{flex:1 1 auto;min-height:0;width:100%;background:#dfe6ec}
+.rydli-drive-map .leaflet-control-attribution{font-size:8px}
+.rydli-drive-bottom{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#dfe5ed;border-top:1px solid #dfe5ed;padding-bottom:env(safe-area-inset-bottom,0px)}
+.rydli-drive-bottom>div{background:#fff;padding:13px 10px 15px;display:grid;gap:5px;text-align:center}
+.rydli-drive-bottom small{color:#7b8799}
+.rydli-drive-bottom strong{font-size:19px;color:#18263d;font-weight:850}
+.rydli-drive-disclaimer{flex:0 0 auto;background:#fff;color:#9a6b25;padding:7px 12px;text-align:center;font-size:9px;border-top:1px solid #f0e5d3}
+.rydli-navigation-active .leaflet-control-zoom{margin-top:10px!important}
+.rydli-navigation-active .leaflet-control-attribution{margin-bottom:4px!important}
+@media(min-width:760px){.rydli-navigation-active{max-width:none!important}.rydli-drive-top{padding-left:28px;padding-right:28px}.rydli-drive-bottom>div{padding:16px}.rydli-drive-bottom strong{font-size:23px}}
