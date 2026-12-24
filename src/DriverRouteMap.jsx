@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 
 function instruction(step){
  const m=step.maneuver||{},type=m.type||'continue',modifier=m.modifier||'';
- const words={depart:'Start',arrive:'Arrive at destination',turn:'Turn','new name':'Continue',merge:'Merge',on ramp:'Take the ramp',off ramp:'Take the exit',fork:'Keep',end of road:'At the end of the road',roundabout:'At the roundabout',rotary:'At the roundabout',roundabout turn:'At the roundabout',exit roundabout:'Exit the roundabout',notification:'Continue'};
+ const words={depart:'Start',arrive:'Arrive at destination',turn:'Turn','new name':'Continue',merge:'Merge','on ramp':'Take the ramp','off ramp':'Take the exit',fork:'Keep','end of road':'At the end of the road',roundabout:'At the roundabout',rotary:'At the roundabout','roundabout turn':'At the roundabout','exit roundabout':'Exit the roundabout',notification:'Continue'};
  let text=words[type]||'Continue';
  if(modifier)text+=' '+modifier.replaceAll('_',' ');
  if(m.exit)text+=' and take exit '+m.exit;
