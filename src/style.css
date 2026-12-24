@@ -84,3 +84,31 @@
 .rydli-navigation-active .rydli-drive-bottom{flex:0 0 auto}
 .rydli-navigation-active .rydli-drive-disclaimer{flex:0 0 auto}
 @media(max-width:700px){.driver-route-map.rydli-maplibre-map{height:300px}}
+
+/* Stage-by-stage passenger loading screen */
+.driver-loading-screen{width:min(100%,560px);max-height:88dvh;overflow-y:auto;padding:20px!important}
+.driver-loading-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.driver-loading-head .secondary{padding:7px 12px;min-height:36px}
+.driver-loading-screen h2{margin:12px 0 5px!important}
+.driver-loading-intro{margin:0 0 15px!important}
+.driver-loading-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 0;background:#f3f2fc;border-radius:12px;padding:12px}
+.driver-loading-summary>div{display:grid;gap:3px;text-align:center}
+.driver-loading-summary strong{font-size:23px;color:#18263d}
+.driver-loading-summary small{font-size:9px;letter-spacing:.8px;font-weight:850;color:#78849a}
+.driver-manifest-empty{display:grid;gap:7px;padding:18px;background:#f7f8fb;border:1px dashed #cbd3df;border-radius:12px;color:#596579;font-size:13px;line-height:1.5}
+.driver-manifest-empty b{color:#24334b}
+.driver-manifest-list{display:grid;gap:8px;max-height:38dvh;overflow:auto}
+.driver-manifest-row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px;border:1px solid #e4e8ef;border-radius:11px;background:#fff}
+.driver-manifest-person{display:grid;gap:3px;min-width:0}
+.driver-manifest-person b{font-size:14px;color:#1a2940}
+.driver-manifest-person small{font-size:11px;color:#7c8798}
+.driver-manifest-person em{font-size:11px;color:#a45d21;font-style:normal;font-weight:700}
+.driver-manifest-actions{display:flex;gap:6px;flex-shrink:0}
+.driver-manifest-actions button{min-height:38px;padding:7px 10px;font-size:12px}
+.driver-manifest-status{font-size:11px;font-weight:800;padding:7px 9px;border-radius:20px;white-space:nowrap}
+.driver-manifest-status.boarded{background:#e7f6ef;color:#16734d}
+.driver-manifest-status.no-show{background:#fff1e8;color:#a85825}
+.driver-loading-footer{display:flex;gap:8px;margin-top:16px}
+.driver-loading-footer button{flex:1;justify-content:center;min-height:44px}
+.driver-loading-safety{display:block;text-align:center;margin-top:10px;color:#8993a3;font-size:10px}
+@media(max-width:520px){.driver-loading-screen{padding:16px!important}.driver-manifest-row{align-items:flex-start;flex-wrap:wrap}.driver-manifest-actions{width:100%}.driver-manifest-actions button{flex:1}.driver-loading-footer{flex-direction:column}.driver-loading-footer button{width:100%}}
