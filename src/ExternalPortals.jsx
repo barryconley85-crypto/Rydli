@@ -51,8 +51,9 @@ export function PassengerPortal({links,user,onSignOut}) {
   supabase.from('passengers').select('id,operator_id,client_id,first_name,last_name,status').in('id',ids),
   supabase.from('passenger_service_entitlements').select('*').in('passenger_id',ids).eq('status','active'),
   supabase.from('passenger_journey_records').select('*').in('passenger_id',ids).order('service_date',{ascending:false}).limit(150),
-  supabase.from('passenger_ride_ledger').select('*').in('passenger_id',ids).order('created_at',{ascending:false}).limit(100)
- ]);const err=[p,e,j,l].find(x=>x.error)?.error;if(err)throw err;setPassengers(p.data||[]);setEntitlements(e.data||[]);setJourneys(j.data||[]);setLedger(l.data||[]);setQrPasses(qrs.data||[]);
+  supabase.from('passenger_ride_ledger').select('*').in('passenger_id',ids).order('created_at',{ascending:false}).limit(100),
+  supabase.from('passenger_qr_credentials').select('id,operator_id,passenger_id,token,active').in('passenger_id',ids).eq('active',true)
+ ]);const err=[p,e,j,l,qrs].find(x=>x.error)?.error;if(err)throw err;setPassengers(p.data||[]);setEntitlements(e.data||[]);setJourneys(j.data||[]);setLedger(l.data||[]);setQrPasses(qrs.data||[]);
   const routeIds=[...new Set((e.data||[]).map(x=>x.route_id))];if(routeIds.length){const [rr,ss]=await Promise.all([supabase.from('routes').select('id,name,route_code').in('id',routeIds),supabase.from('service_passenger_settings').select('*').in('route_id',routeIds).eq('active',true)]);if(rr.error)throw rr.error;if(ss.error)throw ss.error;setRoutes(rr.data||[]);setSettings(ss.data||[]);const [runq,stopq]=await Promise.all([supabase.from('timetable_runs').select('id,route_id,run_label,direction,run_order,service_days,active').in('route_id',routeIds).eq('active',true).order('run_order'),supabase.from('stops').select('id,route_id,name,stop_order').in('route_id',routeIds).order('stop_order')]);if(runq.error)throw runq.error;if(stopq.error)throw stopq.error;setRuns(runq.data||[]);setStops(stopq.data||[])}else{setRoutes([]);setSettings([]);setRuns([]);setStops([])}
  }catch(e){setError(e.message)}finally{setBusy(false)}}
  useEffect(()=>{load()},[links.length]);
