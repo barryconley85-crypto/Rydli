@@ -61,7 +61,8 @@ export function PassengerPortal({links,user,onSignOut}) {
  }catch(e){setError(e.message)}finally{setBusy(false)}}
  useEffect(()=>{load()},[links.length]);
  async function book(routeId,passengerId,date){if(!selectedRun[routeId]||!date)return;setSaving(true);setError('');const selection=selectedStops[routeId]||{};const {data,error:e}=await supabase.rpc('book_passenger_journey',{p_passenger_id:passengerId,p_route_id:routeId,p_run_id:selectedRun[routeId],p_service_date:date,p_pickup_stop_id:selection.pickup||null,p_dropoff_stop_id:selection.dropoff||null});if(e)setError(e.message);else{setBooking(null);await load()}setSaving(false)}
- async function reportAbsent(j){setSaving(true);const{error:e}=await supabase.rpc('report_passenger_absence',{p_journey_id:j.id});if(e)setError(e.message);else await load();setSaving(false)}\n async function cancelBooking(j){setSaving(true);const{error:e}=await supabase.rpc('cancel_passenger_journey',{p_journey_id:j.id});if(e)setError(e.message);else await load();setSaving(false)}
+ async function reportAbsent(j){setSaving(true);const{error:e}=await supabase.rpc('report_passenger_absence',{p_journey_id:j.id});if(e)setError(e.message);else await load();setSaving(false)}
+ async function cancelBooking(j){setSaving(true);const{error:e}=await supabase.rpc('cancel_passenger_journey',{p_journey_id:j.id});if(e)setError(e.message);else await load();setSaving(false)}
  const journeyRows=journeys.map(j=>({...j,passenger:passengers.find(p=>p.id===j.passenger_id),route:routes.find(r=>r.id===j.route_id)}));
  return <Frame title="Passenger portal" subtitle="Your authorised transport services and journeys." email={user.email} onSignOut={onSignOut}>
   <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:20}}>{['My journeys','Book a journey','My QR pass','Ride balance'].map(n=><button key={n} onClick={()=>setTab(n)} style={{...btn,background:tab===n?'#173b59':'#e7edf2',color:tab===n?'#fff':'#25445d'}}>{n}</button>)}</div>
