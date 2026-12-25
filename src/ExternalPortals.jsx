@@ -49,7 +49,7 @@ export function PassengerPortal({links,user,onSignOut}) {
  const [passengers,setPassengers]=useState([]),[entitlements,setEntitlements]=useState([]),[journeys,setJourneys]=useState([]),[ledger,setLedger]=useState([]),[qrPasses,setQrPasses]=useState([]),[routes,setRoutes]=useState([]),[runs,setRuns]=useState([]),[settings,setSettings]=useState([]),[busy,setBusy]=useState(true),[error,setError]=useState(''),[tab,setTab]=useState('My journeys'),[booking,setBooking]=useState(null),[selectedRun,setSelectedRun]=useState({}),[selectedStops,setSelectedStops]=useState({}),[stops,setStops]=useState([]),[saving,setSaving]=useState(false);
  async function load(){setBusy(true);setError('');try{const ids=links.map(x=>x.passenger_id);const [p,e,j,l,qrs]=await Promise.all([
   supabase.from('passengers').select('id,operator_id,client_id,first_name,last_name,status').in('id',ids),
-  supabase.from('passenger_service_entitlements').select('*').in('passenger_id',ids).eq('status','active'),
+  supabase.from('passenger_service_entitlements').select('*').in('passenger_id',ids).eq('status','active').or('valid_from.is.null,valid_from.lte.'+today()).or('valid_until.is.null,valid_until.gte.'+today()),
   supabase.from('passenger_journey_records').select('*').in('passenger_id',ids).order('service_date',{ascending:false}).limit(150),
   supabase.from('passenger_ride_ledger').select('*').in('passenger_id',ids).order('created_at',{ascending:false}).limit(100),
   supabase.from('passenger_qr_credentials').select('id,operator_id,passenger_id,token,active').in('passenger_id',ids).eq('active',true)
