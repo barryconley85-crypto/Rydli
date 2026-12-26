@@ -185,7 +185,43 @@
 /* Use fixed SVG wordmarks to prevent split or clipped lettering */
 .rydli-wordmark{display:block!important;width:148px!important;height:49px!important;flex:0 0 148px!important;font-size:0!important;line-height:0!important;letter-spacing:0!important;overflow:visible!important;background-image:url('/rydli-wordmark-light.svg');background-repeat:no-repeat;background-position:left center;background-size:contain}
 .rydli-wordmark>*{display:none!important}
-.side .rydli-wordmark,.driver-top .rydli-wordmark,.rydli-external-portal .rydli-wordmark{background-image:url('/rydli-wordmark-white.svg')!important}
+.side .rydli-wordmark,.rydli-external-portal .rydli-wordmark{background-image:url('/rydli-wordmark-white.svg')!important}
 .auth-logo>.rydli-wordmark{width:155px!important;height:52px!important;flex-basis:155px!important}
 .side .logo>.rydli-wordmark{width:116px!important;height:40px!important;flex-basis:116px!important}
 .rydli-external-portal .rydli-wordmark{width:125px!important;height:42px!important;flex-basis:125px!important}
+
+/* Driver portal mobile layout and wordmark corrections */
+.driver-top .rydli-wordmark{background-image:url('/rydli-wordmark-light.svg')!important;width:116px!important;height:46px!important;flex-basis:116px!important}
+.driver-top{min-width:0;gap:10px}
+.driver-top .auth-logo{min-width:0;gap:8px;margin:0}
+.driver-top .auth-logo>img{width:42px;height:42px;flex:0 0 42px}
+.driver-top .auth-logo>.rydli-wordmark{width:112px!important;height:42px!important;flex-basis:112px!important}
+.driver-portal{width:100%;max-width:100%;overflow-x:hidden}
+.driver-main{width:100%;max-width:1050px;box-sizing:border-box}
+.driver-welcome{min-width:0;gap:14px}
+.driver-welcome>div:first-child{min-width:0;flex:1}
+.driver-welcome p{line-height:1.45}
+@media(max-width:700px){
+ .driver-top{height:60px;padding:0 12px;gap:8px}
+ .driver-top .auth-logo{gap:7px}
+ .driver-top .auth-logo>img{width:38px;height:38px;flex-basis:38px}
+ .driver-top .auth-logo>.rydli-wordmark{width:100px!important;height:38px!important;flex-basis:100px!important}
+ .driver-top>.secondary{padding:8px 10px;font-size:11px;white-space:nowrap}
+ .driver-main{margin:18px auto;padding:0 14px}
+ .driver-welcome{align-items:flex-start;margin-bottom:22px;gap:10px}
+ .driver-welcome h1{font-size:20px;line-height:1.2;margin:6px 0}
+ .driver-welcome p{font-size:13px;line-height:1.45;max-width:100%}
+ .driver-welcome small{font-size:9px;letter-spacing:1.2px}
+ .driver-avatar{width:42px;height:42px;flex:0 0 42px;font-size:13px}
+ .driver-section-head{gap:8px;align-items:baseline}
+ .driver-section-head h2{font-size:17px;line-height:1.25;margin:0}
+ .driver-section-head span{font-size:10px;white-space:nowrap}
+ .driver-duty,.driver-empty{padding:14px;border-radius:12px;margin-bottom:12px}
+ .driver-duty-head{gap:8px;align-items:flex-start}
+ .driver-duty h3{font-size:16px;line-height:1.25}
+ .driver-date{font-size:11px}
+ .driver-allocated{font-size:9px;padding:5px 8px;white-space:nowrap}
+ .driver-duty-meta{gap:14px;flex-wrap:wrap;padding:12px 0;margin:13px 0}
+ .driver-duty-meta b{font-size:12px}
+ .driver-run-list div{padding:8px 10px}
+}
