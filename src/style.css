@@ -153,59 +153,29 @@
 @media(max-width:640px){.service-timetable-open{padding:15px 13px}.service-timetable-actions{padding:0 12px 12px}.service-timetable-actions button{font-size:12px;padding:8px 10px}.timetable-direction{padding:12px}}
 
 /* Official Rydli route-mark identity */
-.logo>img{width:36px;height:36px;border-radius:10px;display:block;flex:0 0 36px}
-.logo small{color:#a99be9}
-.auth-logo img{width:38px;height:38px;display:block;border-radius:11px;flex:0 0 38px}
-.auth-logo b{font-size:25px;letter-spacing:-1.2px;color:#17243c}
-
-/* Solid purple Rydli identity and matching i dot */
-:root{--rydli-purple:#7938E8}
-.rydli-wordmark{color:#17243c!important;display:inline-flex;align-items:baseline;letter-spacing:-1.2px}
-.rydli-wordmark .rydli-i{position:relative;display:inline-block;color:#17243c}
-.rydli-wordmark .rydli-i:before{content:"";position:absolute;width:.22em;height:.22em;border-radius:50%;background:var(--rydli-purple);top:.04em;left:50%;transform:translateX(-50%)}
 
 
-/* Rydli final wordmark and logo alignment */
-.rydli-wordmark{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:850;line-height:1;white-space:nowrap;color:#17243c!important;display:inline-flex;align-items:baseline;letter-spacing:-1.2px}
-.rydli-wordmark .rydli-i{position:relative;display:inline-block;width:auto!important;height:auto!important;background:transparent!important;border-radius:0!important;color:#17243c!important;line-height:1!important}
-.rydli-wordmark .rydli-i:before{content:"";position:absolute;width:.22em;height:.22em;border-radius:50%;background:#7938E8;top:.04em;left:50%;transform:translateX(-50%)}
-.auth-logo{gap:12px}
-.auth-logo>img{width:56px;height:56px;flex:0 0 56px;border-radius:14px}
-.auth-logo>.rydli-wordmark{font-size:43px;letter-spacing:-2px}
-.logo>.rydli-wordmark{font-size:25px}
 
-/* Final Rydli spelling and contrast corrections */
-.rydli-wordmark .rydli-l{display:inline;color:inherit}
-.rydli-wordmark .rydli-i{position:relative;display:inline-block;color:inherit}
-.rydli-wordmark .rydli-i:before{content:"";position:absolute;width:.22em;height:.22em;border-radius:50%;background:#7938E8;top:.04em;left:50%;transform:translateX(-50%)}
-.side .rydli-wordmark,.driver-top .rydli-wordmark{color:#fff!important}
-.side .logo{flex-wrap:wrap;column-gap:9px;row-gap:3px}
-.side .logo small{flex-basis:100%;margin:0 0 0 45px;line-height:1.35}
-
-/* Use fixed SVG wordmarks to prevent split or clipped lettering */
-.rydli-wordmark{display:block!important;width:148px!important;height:49px!important;flex:0 0 148px!important;font-size:0!important;line-height:0!important;letter-spacing:0!important;overflow:visible!important;background-image:url('/rydli-wordmark-light.svg');background-repeat:no-repeat;background-position:left center;background-size:contain}
-.rydli-wordmark>*{display:none!important}
-.side .rydli-wordmark,.rydli-external-portal .rydli-wordmark{background-image:url('/rydli-wordmark-white.svg')!important}
-.auth-logo>.rydli-wordmark{width:155px!important;height:52px!important;flex-basis:155px!important}
-.side .logo>.rydli-wordmark{width:116px!important;height:40px!important;flex-basis:116px!important}
-.rydli-external-portal .rydli-wordmark{width:125px!important;height:42px!important;flex-basis:125px!important}
-
-/* Driver portal mobile layout and wordmark corrections */
-.driver-top .rydli-wordmark{background-image:url('/rydli-wordmark-light.svg')!important;width:116px!important;height:46px!important;flex-basis:116px!important}
-.driver-top{min-width:0;gap:10px}
-.driver-top .auth-logo{min-width:0;gap:8px;margin:0}
-.driver-top .auth-logo>img{width:42px;height:42px;flex:0 0 42px}
-.driver-top .auth-logo>.rydli-wordmark{width:112px!important;height:42px!important;flex-basis:112px!important}
+/* Rydli master brand artwork: use the approved image, never recreate the lettering in CSS */
+.auth-logo{display:flex;align-items:center;gap:0;margin-bottom:27px}
+.auth-logo .rydli-full-logo{display:block;width:100%;max-width:310px;height:auto;object-fit:contain}
+.side .logo{display:flex;align-items:flex-start;padding:0 7px 2px}
+.side .logo .rydli-full-logo{display:block;width:100%;max-width:205px;height:auto;object-fit:contain}
+.external-brand{display:flex;align-items:center;min-width:0}
+.external-brand img{display:block;width:142px;height:auto;object-fit:contain}
+.driver-top .auth-logo{margin:0;min-width:0}
+.driver-top .auth-logo .rydli-full-logo{width:150px;max-width:150px}
 .driver-portal{width:100%;max-width:100%;overflow-x:hidden}
 .driver-main{width:100%;max-width:1050px;box-sizing:border-box}
 .driver-welcome{min-width:0;gap:14px}
 .driver-welcome>div:first-child{min-width:0;flex:1}
 .driver-welcome p{line-height:1.45}
 @media(max-width:700px){
+ .auth-card{padding:23px}
+ .auth-logo .rydli-full-logo{max-width:260px}
  .driver-top{height:60px;padding:0 12px;gap:8px}
- .driver-top .auth-logo{gap:7px}
- .driver-top .auth-logo>img{width:38px;height:38px;flex-basis:38px}
- .driver-top .auth-logo>.rydli-wordmark{width:100px!important;height:38px!important;flex-basis:100px!important}
+ .driver-top .auth-logo{gap:0}
+ .driver-top .auth-logo .rydli-full-logo{width:125px;max-width:125px}
  .driver-top>.secondary{padding:8px 10px;font-size:11px;white-space:nowrap}
  .driver-main{margin:18px auto;padding:0 14px}
  .driver-welcome{align-items:flex-start;margin-bottom:22px;gap:10px}
@@ -224,4 +194,5 @@
  .driver-duty-meta{gap:14px;flex-wrap:wrap;padding:12px 0;margin:13px 0}
  .driver-duty-meta b{font-size:12px}
  .driver-run-list div{padding:8px 10px}
+ .external-brand img{width:116px}
 }
