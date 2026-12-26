@@ -157,3 +157,9 @@
 .logo small{color:#a99be9}
 .auth-logo img{width:38px;height:38px;display:block;border-radius:11px;flex:0 0 38px}
 .auth-logo b{font-size:25px;letter-spacing:-1.2px;color:#17243c}
+
+/* Solid purple Rydli identity and matching i dot */
+:root{--rydli-purple:#7938E8}
+.rydli-wordmark{color:#17243c!important;display:inline-flex;align-items:baseline;letter-spacing:-1.2px}
+.rydli-wordmark .rydli-i{position:relative;display:inline-block;color:#17243c}
+.rydli-wordmark .rydli-i:before{content:"";position:absolute;width:.22em;height:.22em;border-radius:50%;background:var(--rydli-purple);top:.04em;left:50%;transform:translateX(-50%)}
