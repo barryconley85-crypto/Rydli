@@ -173,3 +173,11 @@
 .auth-logo>img{width:56px;height:56px;flex:0 0 56px;border-radius:14px}
 .auth-logo>.rydli-wordmark{font-size:43px;letter-spacing:-2px}
 .logo>.rydli-wordmark{font-size:25px}
+
+/* Final Rydli spelling and contrast corrections */
+.rydli-wordmark .rydli-l{display:inline;color:inherit}
+.rydli-wordmark .rydli-i{position:relative;display:inline-block;color:inherit}
+.rydli-wordmark .rydli-i:before{content:"";position:absolute;width:.22em;height:.22em;border-radius:50%;background:#7938E8;top:.04em;left:50%;transform:translateX(-50%)}
+.side .rydli-wordmark,.driver-top .rydli-wordmark{color:#fff!important}
+.side .logo{flex-wrap:wrap;column-gap:9px;row-gap:3px}
+.side .logo small{flex-basis:100%;margin:0 0 0 45px;line-height:1.35}
