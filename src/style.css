@@ -181,3 +181,11 @@
 .side .rydli-wordmark,.driver-top .rydli-wordmark{color:#fff!important}
 .side .logo{flex-wrap:wrap;column-gap:9px;row-gap:3px}
 .side .logo small{flex-basis:100%;margin:0 0 0 45px;line-height:1.35}
+
+/* Use fixed SVG wordmarks to prevent split or clipped lettering */
+.rydli-wordmark{display:block!important;width:148px!important;height:49px!important;flex:0 0 148px!important;font-size:0!important;line-height:0!important;letter-spacing:0!important;overflow:visible!important;background-image:url('/rydli-wordmark-light.svg');background-repeat:no-repeat;background-position:left center;background-size:contain}
+.rydli-wordmark>*{display:none!important}
+.side .rydli-wordmark,.driver-top .rydli-wordmark,.rydli-external-portal .rydli-wordmark{background-image:url('/rydli-wordmark-white.svg')!important}
+.auth-logo>.rydli-wordmark{width:155px!important;height:52px!important;flex-basis:155px!important}
+.side .logo>.rydli-wordmark{width:116px!important;height:40px!important;flex-basis:116px!important}
+.rydli-external-portal .rydli-wordmark{width:125px!important;height:42px!important;flex-basis:125px!important}
