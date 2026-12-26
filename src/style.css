@@ -134,3 +134,20 @@
 .rydli-timeline-item.is-done .rydli-timeline-rail:after{background:#a8d8c1}
 .rydli-timeline-item.is-done .rydli-timeline-copy em{color:#16734d;background:#e5f5ed}
 .driver-stops>p{padding:12px;background:#eaf7f0;color:#176d4a;border-radius:10px;font-weight:650}
+
+
+/* Timetable service-first workspace */
+.service-timetable-list{display:grid;gap:12px;margin:18px 0 24px}
+.service-timetable-card{border:1px solid #e5e7ef;border-radius:14px;background:#fff;overflow:hidden}
+.service-timetable-card.selected{border-color:#7766dc;box-shadow:0 0 0 2px rgba(119,102,220,.10)}
+.service-timetable-open{width:100%;border:0;background:transparent;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;color:#202b40;cursor:pointer}
+.service-timetable-open>span:first-child{display:grid;gap:5px}
+.service-timetable-open b{font-size:15px}
+.service-timetable-open small{font-size:12px;color:#718096}
+.service-timetable-open>span:last-child{white-space:nowrap;color:#6654ca;font-size:12px;font-weight:750}
+.service-timetable-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.timetable-direction{margin:14px 0}
+.timetable-direction .sectiontitle{margin-bottom:10px}
+.timetable-direction .tablebox{margin-top:0}
+.service-timetable-list>.sectiontitle{margin-bottom:4px}
+@media(max-width:640px){.service-timetable-open{padding:15px 13px}.service-timetable-actions{padding:0 12px 12px}.service-timetable-actions button{font-size:12px;padding:8px 10px}.timetable-direction{padding:12px}}
