@@ -8,8 +8,10 @@ export default async function handler(req, res) {
   if (![z, x, y].every(Number.isInteger) || z < 0 || z > 22 || x < 0 || y < 0 || x >= 2 ** z || y >= 2 ** z) {
     return res.status(400).json({ error: 'Invalid traffic tile coordinates.' });
   }
+  const layer = req.query?.layer === 'incidents' ? 'incidents' : 'flow';
   try {
-    const url = `https://api.tomtom.com/traffic/map/4/tile/flow/relative0/${z}/${x}/${y}.png?tileSize=256&key=${encodeURIComponent(apiKey)}`;
+    const upstreamPath = layer === 'incidents' ? `incidents/s0/${z}/${x}/${y}.png` : `flow/relative0/${z}/${x}/${y}.png`;
+    const url = `https://api.tomtom.com/traffic/map/4/tile/${upstreamPath}?tileSize=256&key=${encodeURIComponent(apiKey)}`;
     const upstream = await fetch(url);
     if (!upstream.ok) return res.status(upstream.status).json({ error: 'TomTom traffic tile unavailable.' });
     const image = Buffer.from(await upstream.arrayBuffer());
