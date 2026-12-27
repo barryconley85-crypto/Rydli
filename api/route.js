@@ -84,7 +84,7 @@ async function tomtomRoute(req, res) {
 
     const coordinates = points.map(point => [Number(point.longitude), Number(point.latitude)]);
     const instructions = leg?.guidance?.instructions || [];
-    const actions = instructions.map(instruction => {
+    const actionOffsets = instructions.map(instruction => {
       const offsetMetres = Number(instruction.routeOffsetInMeters) || 0;
       let walked = 0;
       let offset = 0;
