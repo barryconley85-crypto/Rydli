@@ -82,30 +82,35 @@ async function tomtomRoute(req, res) {
     }
 
     const coordinates = points.map(point => [Number(point.longitude), Number(point.latitude)]);
-    const instructions = leg?.guidance?.instructions || [];
-    const actionOffsets = instructions.map(instruction => {
-      const offsetMetres = Number(instruction.routeOffsetInMeters) || 0;
-      let walked = 0;
-      let offset = 0;
-      for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1];
-        const b = points[i];
-        const rad = value => value * Math.PI / 180;
-        const lat1 = rad(Number(a.latitude));
-        const lat2 = rad(Number(b.latitude));
-        const dLat = lat2 - lat1;
-        const dLon = rad(Number(b.longitude) - Number(a.longitude));
-        const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
-        walked += 6371000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
-        if (walked >= offsetMetres) { offset = i; break; }
-        offset = i;
-      }
+    // TomTom v1 guidance is returned at route level, not inside each leg.
+    const instructions = route?.guidance?.instructions || [];
+    const cumulative = [0];
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1];
+      const b = points[i];
+      const rad = value => value * Math.PI / 180;
+      const lat1 = rad(Number(a.latitude));
+      const lat2 = rad(Number(b.latitude));
+      const dLat = lat2 - lat1;
+      const dLon = rad(Number(b.longitude) - Number(a.longitude));
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+      cumulative.push(cumulative[i - 1] + 6371000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h)));
+    }
+    const actionPoints = instructions.map(instruction => {
+      const pointIndex = Number.isInteger(Number(instruction.pointIndex))
+        ? Math.max(0, Math.min(points.length - 1, Number(instruction.pointIndex)))
+        : 0;
       return {
-        offset,
-        length: Number(instruction.travelTimeInSeconds) || 0,
-        instruction: instruction.message || instruction.maneuver || 'Continue'
+        offset: pointIndex,
+        instruction: instruction.message || instruction.combinedMessage || instruction.maneuver || 'Continue',
+        routeDistance: cumulative[pointIndex]
       };
     });
+    const actionOffsets = actionPoints.map((action, index) => ({
+      offset: action.offset,
+      length: Math.max(0, (actionPoints[index + 1]?.routeDistance ?? cumulative[cumulative.length - 1]) - action.routeDistance),
+      instruction: action.instruction
+    }));
 
     const summary = route.summary || {};
     return res.status(200).json({
