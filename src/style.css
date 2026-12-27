@@ -243,3 +243,12 @@
   .auth-card h1{font-size:22px;line-height:1.2}
   .auth-card p{font-size:13px;line-height:1.5}
 }
+
+/* Rydli sat-nav controls */
+.rydli-nav-tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 2px}
+.rydli-nav-tools button{border:1px solid #35445b;background:#1d2d44;color:#f4f7fb;border-radius:20px;padding:7px 11px;font-size:11px;font-weight:750;min-height:34px;cursor:pointer}
+.rydli-nav-tools button:active{background:#354b68}
+.rydli-navigation-active .rydli-drive-top{background:#101d30;color:#fff}
+.rydli-navigation-active .rydli-drive-instruction strong{color:#fff}
+.rydli-navigation-active .rydli-drive-instruction span,.rydli-navigation-active .rydli-drive-destination small{color:#c3cede}
+.rydli-navigation-active .rydli-drive-bottom{background:#fff}
