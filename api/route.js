@@ -35,7 +35,7 @@ async function tomtomRoute(req, res) {
   const missingProfile = requiredVehicleProfile(vehicle);
   if (missingProfile.length) {
     return res.status(422).json({
-      error: 'Vehicle profile incomplete. Add and verify height, width, length, gross weight, current loaded weight, axle count and loaded weight per axle before navigation.',
+      error: 'Vehicle profile incomplete. Add and verify the vehicle height, width, length and current loaded weight before navigation.',
       missingProfile
     });
   }
@@ -60,7 +60,6 @@ async function tomtomRoute(req, res) {
     params.set('vehicleWidth', String(Math.round(Number(vehicle.width_m) * 100)));
     params.set('vehicleLength', String(Math.round(Number(vehicle.length_m) * 100)));
     params.set('vehicleWeight', String(Math.round(Number(vehicle.current_weight_t) * 1000)));
-    params.set('vehicleAxleWeight', String(Math.round(Number(vehicle.weight_per_axle_t) * 1000)));
 
     const url = 'https://api.tomtom.com/routing/1/calculateRoute/' +
       encodeURIComponent(origin + ':' + destination) + '/json?' + params.toString();
@@ -116,15 +115,12 @@ async function tomtomRoute(req, res) {
         height_cm: Math.round(Number(vehicle.height_m) * 100),
         width_cm: Math.round(Number(vehicle.width_m) * 100),
         length_cm: Math.round(Number(vehicle.length_m) * 100),
-        gross_weight_kg: Math.round(Number(vehicle.gross_weight_t) * 1000),
-        current_weight_kg: Math.round(Number(vehicle.current_weight_t) * 1000),
-        axle_count: Number(vehicle.axle_count),
-        weight_per_axle_kg: Math.round(Number(vehicle.weight_per_axle_t) * 1000)
+        current_weight_kg: Math.round(Number(vehicle.current_weight_t) * 1000)
       },
       routes: [{
         sections: [{
           coordinates,
-          actions,
+          actions: actionOffsets,
           summary: {
             length: Number(summary.lengthInMeters) || 0,
             duration: Number(summary.travelTimeInSeconds) || 0
