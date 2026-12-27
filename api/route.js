@@ -8,7 +8,7 @@ function validPoint(point) {
 }
 
 function requiredVehicleProfile(vehicle) {
-  const required = ['height_m', 'width_m', 'length_m', 'gross_weight_t', 'current_weight_t', 'axle_count', 'weight_per_axle_t'];
+  const required = ['height_m', 'width_m', 'length_m', 'current_weight_t'];
   return required.filter(key =>
     vehicle[key] === null || vehicle[key] === undefined || vehicle[key] === '' ||
     !Number.isFinite(Number(vehicle[key])) || Number(vehicle[key]) <= 0
