@@ -243,3 +243,32 @@
   .auth-card h1{font-size:22px;line-height:1.2}
   .auth-card p{font-size:13px;line-height:1.5}
 }
+
+/* Rydli sat-nav controls */
+.rydli-nav-tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 2px}
+.rydli-nav-tools button{border:1px solid #35445b;background:#1d2d44;color:#f4f7fb;border-radius:20px;padding:7px 11px;font-size:11px;font-weight:750;min-height:34px;cursor:pointer}
+.rydli-nav-tools button:active{background:#354b68}
+.rydli-navigation-active .rydli-drive-top{background:#101d30;color:#fff}
+.rydli-navigation-active .rydli-drive-instruction strong{color:#fff}
+.rydli-navigation-active .rydli-drive-instruction span,.rydli-navigation-active .rydli-drive-destination small{color:#c3cede}
+.rydli-navigation-active .rydli-drive-bottom{background:#fff}
+
+/* TomTom-inspired driver navigation presentation */
+.rydli-navigation-active{background:#101d30;border-radius:0;overflow:hidden}
+.rydli-navigation-active .rydli-drive-top{padding:clamp(14px,3.5vw,22px) clamp(16px,4vw,26px) 12px;gap:10px}
+.rydli-navigation-active .rydli-drive-instruction{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:12px}
+.rydli-navigation-active .rydli-drive-instruction strong{font-size:clamp(21px,5.6vw,28px)!important;line-height:1.12!important;letter-spacing:-.45px!important;max-height:2.35em!important}
+.rydli-navigation-active .rydli-drive-instruction span{font-size:15px!important;font-weight:650!important;margin-top:7px;display:block}
+.rydli-navigation-active .rydli-drive-destination{padding-left:60px;margin-top:2px}
+.rydli-navigation-active .rydli-drive-destination b{font-size:clamp(16px,4.4vw,20px);letter-spacing:-.2px}
+.rydli-navigation-active .rydli-nav-tools{padding:7px 0 0 60px;gap:7px}
+.rydli-navigation-active .rydli-nav-tools button{background:#1d304a;border-color:#344965;border-radius:24px;padding:9px 13px;font-size:12px;min-height:39px}
+.rydli-navigation-active .rydli-drive-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #dfe4ea;box-shadow:0 -3px 14px #10213a12}
+.rydli-navigation-active .rydli-drive-bottom>div{padding:12px 5px 14px;display:grid;gap:4px;text-align:center}
+.rydli-navigation-active .rydli-drive-bottom>div+div{border-left:1px solid #e2e6eb}
+.rydli-navigation-active .rydli-drive-bottom small{font-size:10px;letter-spacing:1.7px;font-weight:850;color:#7d8999}
+.rydli-navigation-active .rydli-drive-bottom strong{font-size:clamp(21px,5.4vw,28px);font-weight:850;letter-spacing:-.6px;color:#17263e}
+.rydli-navigation-active .rydli-drive-disclaimer{background:#fff;color:#927039;padding:9px 16px 11px;font-size:10px;line-height:1.35;text-align:center;border-top:1px solid #eee4d1}
+.rydli-navigation-active .rydli-nav-error{margin:0 0 4px 60px;font-size:12px}
+.rydli-navigation-active .maplibregl-ctrl-top-right{top:10px;right:10px}
+.rydli-navigation-active .maplibregl-ctrl-group{border:0;border-radius:16px;overflow:hidden}
