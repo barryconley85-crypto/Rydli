@@ -37,7 +37,7 @@ header { position: absolute; inset: 0 0 auto; z-index: 40; color: var(--surface)
 .hero-actions, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
 .hero, .pagehero, .platform-masthead { position: relative; isolation: isolate; overflow: hidden; color: var(--surface); background-color: var(--ink); background-size: cover; background-position: center; }
-.hero { display: flex; align-items: flex-end; min-height: min(850px, 100svh); background-image: url('./rydli-hero-coach.png'); background-position: center 54%; }
+.hero { display: flex; align-items: flex-end; min-height: min(850px, 100svh); background-image: url('./rydli-ticketing-hero.png'); background-position: 72% center; }
 .hero::before, .pagehero::before, .platform-masthead::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(23,25,35,.94) 0%, rgba(23,25,35,.77) 44%, rgba(23,25,35,.18) 100%), linear-gradient(0deg, rgba(23,25,35,.78), transparent 60%); }
 .hero-inner { width: min(var(--content), calc(100% - 72px)); position: relative; z-index: 1; margin: auto; padding: 185px 0 42px; }
 .eyebrow, .kicker { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .17em; line-height: 1.45; text-transform: uppercase; }
@@ -113,7 +113,7 @@ h1, h2, h3, h4, h5 { margin-top: 0; font-family: 'Space Grotesk', sans-serif; fo
 .module h3 { margin: 34px 0 10px; font-size: 23px; letter-spacing: -.04em; }
 .module p { min-height: 95px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
 .module a { display: inline-flex; margin-top: 18px; color: var(--accent); font-size: 11px; font-weight: 700; }
-.image-band { position: relative; display: flex; align-items: center; min-height: 420px; overflow: hidden; background: var(--ink) url('./rydli-passenger-boarding.png') center 48%/cover no-repeat; color: var(--surface); }
+.image-band { position: relative; display: flex; align-items: center; min-height: 420px; overflow: hidden; background: var(--ink) url('./rydli-passenger-journey.png') center 48%/cover no-repeat; color: var(--surface); }
 .image-band::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,25,35,.88), rgba(23,25,35,.16)); }
 .image-band .w { position: relative; z-index: 1; }
 .image-band h2 { max-width: 760px; font-size: clamp(40px, 6.2vw, 78px); line-height: 1.02; letter-spacing: -.065em; }
@@ -144,18 +144,19 @@ footer { padding: 62px 0 24px; background: var(--ink); color: var(--surface); }
 .next-journey strong { display: block; margin-top: 3px; font: 600 16px/1.35 'Space Grotesk', sans-serif; }
 .next-journey a { color: var(--accent); font-size: 12px; font-weight: 700; }
 
-.pagehero { display: flex; align-items: flex-end; min-height: 575px; padding: 158px 0 65px; background-image: url('./rydli-hero-coach.png'); }
+.pagehero { display: flex; align-items: flex-end; min-height: 575px; padding: 158px 0 65px; background-image: url('./rydli-ticketing-hero.png'); background-position: 72% center; }
 .pagehero::before { background: linear-gradient(90deg, rgba(23,25,35,.92), rgba(23,25,35,.5) 60%, rgba(23,25,35,.16)), linear-gradient(0deg, rgba(23,25,35,.65), transparent 70%); }
 .pagehero .w { position: relative; z-index: 1; }
 .pagehero .crumb { margin-bottom: 29px; color: rgba(255,255,255,.72); font-size: 11px; }
 .pagehero .crumb a { text-decoration: underline; text-decoration-color: rgba(255,255,255,.5); text-underline-offset: 3px; }
 .pagehero h1 { max-width: 930px; margin: 20px 0 17px; font-size: clamp(46px, 6.6vw, 86px); line-height: .99; letter-spacing: -.065em; text-wrap: balance; }
 .pagehero p { max-width: 700px; margin: 0; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.8; }
-body.page-manage .pagehero { background-image: url('./rydli-hero-coach.png'); background-position: center 58%; }
+body.page-manage .pagehero { background-image: url('./rydli-ticketing-hero.png'); background-position: 72% center; }
 body.page-driver .pagehero, body.page-navigation .pagehero { background-image: url('./rydli-driver.png'); background-position: center 45%; }
-body.page-passenger .pagehero, body.page-events .pagehero { background-image: url('./rydli-passenger-boarding.png'); background-position: center 54%; }
-body.page-industries .pagehero { background-image: url('./rydli-hero-coach.png'); }
-body.page-contact .pagehero { background-image: url('./rydli-driver.png'); }
+body.page-passenger .pagehero { background-image: url('./rydli-passenger-journey.png'); background-position: center 54%; }
+body.page-events .pagehero { background-image: url('./rydli-qr-boarding.png'); background-position: center 54%; }
+body.page-industries .pagehero { background-image: url('./rydli-passenger-journey.png'); background-position: center 48%; }
+body.page-contact .pagehero { background-image: url('./rydli-ticketing-hero.png'); background-position: 72% center; }
 
 .grid3, .grid4 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
 .grid4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
@@ -216,7 +217,7 @@ body.page-contact .pagehero { background-image: url('./rydli-driver.png'); }
 .formnote { color: var(--muted); font-size: 11px; line-height: 1.55; }
 
 /* The platform overview uses the same system with a more detailed product walkthrough. */
-.platform-masthead { min-height: 750px; padding: 155px 0 24px; background-image: url('./rydli-hero-coach.png'); background-position: center 52%; }
+.platform-masthead { min-height: 750px; padding: 155px 0 24px; background-image: url('./rydli-ticketing-hero.png'); background-position: 72% center; }
 .platform-masthead::before { background: linear-gradient(90deg, rgba(23,25,35,.96), rgba(23,25,35,.8) 52%, rgba(23,25,35,.3)), linear-gradient(0deg, rgba(23,25,35,.8), transparent 60%); }
 .platform-mast-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 52px; }
 .platform-mast-copy h1 { max-width: 650px; margin: 21px 0 18px; font-size: clamp(47px, 6.3vw, 76px); line-height: .99; letter-spacing: -.065em; text-wrap: balance; }
@@ -345,7 +346,7 @@ body.page-contact .pagehero { background-image: url('./rydli-driver.png'); }
   .nav { min-height: 68px; gap: 10px; }
   .nav .menu { margin-left: auto; }
   .nav > .btn { min-height: 40px; padding: 9px 10px; font-size: 9px; }
-  .hero { min-height: 700px; background-position: 60% center; }
+  .hero { min-height: 700px; background-position: 72% center; }
   .hero::before { background: linear-gradient(90deg, rgba(23,25,35,.91), rgba(23,25,35,.58) 67%, rgba(23,25,35,.28)), linear-gradient(0deg, rgba(23,25,35,.76), transparent 66%); }
   .hero-inner { padding: 110px 0 27px; }
   .hero h1 { margin: 17px 0 14px; font-size: clamp(48px, 14vw, 68px); }
