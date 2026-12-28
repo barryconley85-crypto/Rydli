@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+<rect width="1200" height="320" fill="none"/>
+<g fill="none" stroke="#8068DF" stroke-width="34" stroke-linecap="round">
+<path d="M92 190 L119 103"/>
+<path d="M151 207 L184 83"/>
+<path d="M216 190 L243 103"/>
+</g>
+<text x="330" y="218" font-family="Manrope, Arial, sans-serif" font-size="190" font-weight="650" letter-spacing="-12" fill="#191820">rydli</text>
+<circle cx="793" cy="55" r="15" fill="#8068DF"/>
+<text x="840" y="80" font-family="Arial, sans-serif" font-size="34" fill="#191820">®</text>
+</svg>
