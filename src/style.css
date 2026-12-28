@@ -243,3 +243,6 @@
   .auth-card h1{font-size:22px;line-height:1.2}
   .auth-card p{font-size:13px;line-height:1.5}
 }
+
+/* Updated Rydli master logo */
+.logo .rydli-full-logo{display:block;width:176px;height:auto;max-height:64px;object-fit:contain;object-position:left center}.auth-logo .rydli-full-logo{width:190px;height:auto}.external-brand img{display:block;width:150px;height:auto;max-height:48px;object-fit:contain}.pt-brand img{display:block;width:148px;height:auto;max-height:46px;object-fit:contain}
