@@ -20,3 +20,12 @@
 .event-list{display:grid;gap:5px;margin-top:8px}.event-list span{display:flex;justify-content:space-between;font:7px var(--sans);color:#817b89}.event-list b{color:#5c526f;font-weight:600}
 .product-card{background:linear-gradient(155deg,#fffefa,#f9f7f8)}
 @media(max-width:760px){.mini-dashboard{height:205px}.mini-row{grid-template-columns:38px 1fr auto;padding:0 6px}.mini-row span{font-size:6px}.mini-row em{font-size:5px}.driver-manifest{padding:5px 6px}}
+
+/* The journey marker is anchored to the route geometry, not free-positioned. */
+.stage-map svg{overflow:visible}
+.stage-bus{pointer-events:none}
+.stage-bus rect{fill:#1b1a22;stroke:#fff;stroke-width:3}
+.stage-bus text{fill:#c7b8ff;font:700 20px Manrope,sans-serif}
+.stage-pin{z-index:2}
+.pin-one{left:10%;top:23%}.pin-two{left:45%;top:53%}.pin-three{right:8%;top:15%}
+@media(max-width:760px){.pin-one{left:12%;top:22%}.pin-two{left:43%;top:53%}.pin-three{right:7%;top:15%}}
