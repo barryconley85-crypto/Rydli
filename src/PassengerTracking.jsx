@@ -18,7 +18,7 @@ export default function PassengerTracking({ journey = {
 } }) {
   const { routeName, stopName, etaMinutes, scheduledTime, vehicle, driver, status, isDemo } = journey;
   return <main className="passenger-track">
-    <header className="pt-header"><div className="pt-brand"><span>r</span> rydli</div><button aria-label="Notifications"><Bell size={19}/></button></header>
+    <header className="pt-header"><div className="pt-brand"><img src="/rydli-brand.svg" alt="Rydli" /></div><button aria-label="Notifications"><Bell size={19}/></button></header>
     <section className="pt-journey"><small>YOUR UPCOMING JOURNEY</small><h1>{routeName}</h1><p>We’ll let you know when your vehicle is getting close.</p></section>
     {isDemo && <div className="pt-demo">DEMO TRACKING · Sample location and ETA</div>}
     <section className="pt-map" aria-label="Map preview">
