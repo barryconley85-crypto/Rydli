@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1160" role="img" aria-labelledby="t d"><title id="t">Rydli vehicle-aware navigation demonstration</title><desc id="d">A fictional navigation screen with a purple route precisely following a connected road network, turn instructions and journey details.</desc>
-<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#18283d" flood-opacity=".12"/></filter></defs>
+<defs><clipPath id="map-window"><rect x="0" y="280" width="1000" height="650"/></clipPath><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#18283d" flood-opacity=".12"/></filter></defs>
 <rect width="1000" height="1160" rx="30" fill="#f3f5f7"/>
 <rect x="0" y="0" width="1000" height="280" rx="30" fill="#101d30"/><rect x="0" y="250" width="1000" height="30" fill="#101d30"/>
 <rect x="38" y="36" width="72" height="72" rx="17" fill="#273950"/><path d="M83 55 61 72l22 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -13,7 +13,7 @@
 <path d="M0 300H205V455H0ZM265 280H455V425H265ZM730 280H1000V455H730ZM0 690H185V900H0ZM780 720H1000V930H780Z" fill="#dce7d7"/>
 <path d="M0 475H1000M0 650H1000M225 280V930M480 280V930M755 280V930" stroke="#d2ddd0" stroke-width="2" stroke-dasharray="7 10"/>
 <!-- roads, drawn as paired edges and light asphalt -->
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g clip-path="url(#map-window)" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M-40 590 L210 590 Q250 590 280 560 L390 450 Q420 420 460 420 L650 420 Q700 420 735 385 L1040 385" stroke="#fff" stroke-width="76"/>
 <path d="M-40 590 L210 590 Q250 590 280 560 L390 450 Q420 420 460 420 L650 420 Q700 420 735 385 L1040 385" stroke="#c9d0d1" stroke-width="3"/>
 <path d="M170 280 L170 930M600 280 L600 930M850 280 L850 930" stroke="#fff" stroke-width="54"/>
@@ -21,13 +21,13 @@
 <path d="M0 780 L1000 780" stroke="#fff" stroke-width="50"/><path d="M0 780 L1000 780" stroke="#c9d0d1" stroke-width="2"/>
 <!-- Purple route exactly follows the road centreline -->
 <path d="M-40 590 L210 590 Q250 590 280 560 L390 450 Q420 420 460 420 L650 420 Q700 420 735 385 L1040 385" stroke="#fff" stroke-width="18"/>
-<path d="M-40 590 L210 590 Q250 590 280 560 L390 450 Q420 420 460 420 L650 420 Q700 420 735 385 L1040 385" stroke="#7938e8" stroke-width="11"/>
+<path d="M-40 590 L210 590 Q250 590 280 560 L390 450 Q420 420 460 420 L650 420 Q700 420 735 385 L1040 385" stroke="#7058dc" stroke-width="11"/>
 </g>
 <!-- route markers -->
-<circle cx="210" cy="590" r="14" fill="#7938e8" stroke="#fff" stroke-width="6"/><circle cx="735" cy="385" r="14" fill="#7938e8" stroke="#fff" stroke-width="6"/>
+<g clip-path="url(#map-window)"><circle cx="210" cy="590" r="14" fill="#7938e8" stroke="#fff" stroke-width="6"/><circle cx="735" cy="385" r="14" fill="#7938e8" stroke="#fff" stroke-width="6"/>
 <g transform="translate(540 420) rotate(0)"><path d="M0 -24 L17 19 L0 10 L-17 19Z" fill="#159b78" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
 <g font-family="Arial,sans-serif" fill="#66736b"><text x="45" y="555" font-size="19">Central Avenue</text><text x="640" y="355" font-size="19">Riverside Way</text><text x="800" y="825" font-size="16">Park Road</text></g>
 <!-- bottom metrics -->
 <rect x="38" y="955" width="924" height="150" rx="20" fill="#fff" stroke="#dfe5eb" stroke-width="2" filter="url(#shadow)"/>
 <g font-family="Arial,sans-serif" text-anchor="middle"><text x="190" y="1002" font-size="14" letter-spacing="2" fill="#8994a4">ARRIVAL</text><text x="190" y="1060" font-size="36" font-weight="700" fill="#17243a">08:42</text><text x="500" y="1002" font-size="14" letter-spacing="2" fill="#8994a4">TIME LEFT</text><text x="500" y="1060" font-size="36" font-weight="700" fill="#17243a">17 min</text><text x="810" y="1002" font-size="14" letter-spacing="2" fill="#8994a4">REMAINING</text><text x="810" y="1060" font-size="36" font-weight="700" fill="#17243a">8.4 mi</text></g>
-<text x="500" y="1135" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#8a713f">Illustrative route · Check vehicle restrictions and follow posted signs</text></svg>
+</g><text x="500" y="1135" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#8a713f">Illustrative route · Check vehicle restrictions and follow posted signs</text></svg>
