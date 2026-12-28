@@ -29,3 +29,13 @@
 .stage-pin{z-index:2}
 .pin-one{left:10%;top:23%}.pin-two{left:45%;top:53%}.pin-three{right:8%;top:15%}
 @media(max-width:760px){.pin-one{left:12%;top:22%}.pin-two{left:43%;top:53%}.pin-three{right:7%;top:15%}}
+
+/* Network route strokes sit directly on the illustrated road centre-lines. */
+.network-roads path{stroke:#ffffff12;stroke-width:28;fill:none;stroke-linecap:round}
+.network-routes path{stroke:#a48cf3;stroke-width:3.5;fill:none;stroke-dasharray:7 11;stroke-linecap:round;stroke-linejoin:round}
+.network-coach{fill:#f8f5ff;stroke:#8e78df;stroke-width:2;filter:drop-shadow(0 4px 8px #0007)}
+.network-coach .coach-window{fill:#9d8ae8;stroke:none}
+.network-coach circle{fill:#262431;stroke:#b9a8ff;stroke-width:1.5}
+.network-coach path{stroke:#8e78df;stroke-width:1.5;fill:none}
+.network-coach.second{opacity:.94}
+@media(max-width:760px){.network-coach{stroke-width:2.6}.network-routes path{stroke-width:4}}
