@@ -74,9 +74,11 @@
   <div class="network-visual">
     <div class="network-grid"></div>
     <svg viewBox="0 0 1100 430" preserveAspectRatio="xMidYMid meet" aria-label="Illustrative network of connected passenger transport routes">
-      <g class="network-roads"><path d="M-30 340 C150 280 210 370 330 230 S530 90 650 180 S850 300 1130 75"/><path d="M40 -20 C170 100 240 140 310 450 M340 -20 C420 100 490 230 510 450 M720 -20 C690 130 770 230 900 450 M930 -20 C820 120 950 230 1120 360"/><path d="M-20 120 C180 180 300 120 480 280 S800 350 1120 210"/></g>
-      <g class="network-routes"><path d="M70 320 C210 280 220 340 330 230 S530 90 650 180 S850 300 1030 130"/><path d="M160 40 C260 120 320 180 430 185 S650 100 820 65"/></g>
-      <g class="network-dot"><circle cx="70" cy="320" r="8"/><circle cx="330" cy="230" r="8"/><circle cx="650" cy="180" r="8"/><circle cx="1030" cy="130" r="8"/><circle cx="160" cy="40" r="7"/><circle cx="820" cy="65" r="7"/></g>
+      <g class="network-roads"><path id="network-road-a" d="M-30 340 C150 280 210 370 330 230 S530 90 650 180 S850 300 1130 75"/><path d="M40 -20 C170 100 240 140 310 450 M340 -20 C420 100 490 230 510 450 M720 -20 C690 130 770 230 900 450 M930 -20 C820 120 950 230 1120 360"/><path id="network-road-b" d="M-20 120 C180 180 300 120 480 280 S800 350 1120 210"/></g>
+      <g class="network-routes"><path d="M-30 340 C150 280 210 370 330 230 S530 90 650 180 S850 300 1130 75"/><path d="M-20 120 C180 180 300 120 480 280 S800 350 1120 210"/></g>
+      <g class="network-dot"><circle cx="70" cy="320" r="8"/><circle cx="330" cy="230" r="8"/><circle cx="650" cy="180" r="8"/><circle cx="1030" cy="130" r="8"/><circle cx="160" cy="150" r="7"/><circle cx="820" cy="350" r="7"/></g>
+      <g class="network-coach" transform="translate(330 230) rotate(-43)"><rect x="-25" y="-11" width="50" height="22" rx="6"/><rect class="coach-window" x="-17" y="-7" width="28" height="9" rx="2"/><circle cx="-15" cy="12" r="3"/><circle cx="15" cy="12" r="3"/><path d="M-12 5H12"/></g>
+      <g class="network-coach second" transform="translate(650 180) rotate(28)"><rect x="-25" y="-11" width="50" height="22" rx="6"/><rect class="coach-window" x="-17" y="-7" width="28" height="9" rx="2"/><circle cx="-15" cy="12" r="3"/><circle cx="15" cy="12" r="3"/><path d="M-12 5H12"/></g>
     </svg>
     <div class="network-tag tag-depot"><i></i><span>DEPOT</span><b>Manchester</b></div><div class="network-tag tag-stop"><i></i><span>SERVICE 014</span><b>Passenger pickup</b></div><div class="network-tag tag-hub"><i></i><span>NETWORK HUB</span><b>Live coordination</b></div><div class="network-tag tag-dest"><i></i><span>DESTINATION</span><b>City centre</b></div>
     <div class="network-legend"><span><i></i> Active route</span><span><i></i> Connected stop</span><span><i></i> Operational hub</span></div>
