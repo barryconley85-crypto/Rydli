@@ -39,3 +39,18 @@
 .network-coach path{stroke:#8e78df;stroke-width:1.5;fill:none}
 .network-coach.second{opacity:.94}
 @media(max-width:760px){.network-coach{stroke-width:2.6}.network-routes path{stroke-width:4}}
+
+/* Real product interface artwork reused from the original Rydli product pages. */
+.product-screen{width:100%;margin:22px 0 0;border:1px solid #e8e4ec;border-radius:11px;background:#f4f5f8;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.product-screen img{display:block;width:100%;height:100%;object-fit:contain;object-position:center top}
+.manage-screen{aspect-ratio:1.6}
+.driver-screen{height:350px;max-width:330px;margin-left:auto;margin-right:auto;background:#f4f6fa}
+.driver-screen img{width:100%;height:100%;object-fit:contain}
+.navigation-screen{height:350px;background:#eef1ed}
+.navigation-screen img{width:100%;height:100%;object-fit:cover;object-position:top center}
+@media(max-width:760px){
+ .product-screen{margin-top:20px}
+ .manage-screen{aspect-ratio:1.45}
+ .driver-screen{height:360px;max-width:310px}
+ .navigation-screen{height:340px}
+}
