@@ -1,0 +1,35 @@
+/* Final homepage art direction: no green, transport-first photography, graphite and violet */
+:root{--lime:#8b5cf6}
+.home-link{color:#fff!important;opacity:1!important;font-weight:800!important}
+.nav nav .home-link:after{content:'';display:block;width:100%;height:2px;background:#8b5cf6;margin-top:5px}
+.hero{background:#171b20 url('https://www.route-one.net/wp-content/uploads/2023/10/Neoplan-Tourliner-MY2024-1-1536x1025.jpg') center 54%/cover no-repeat!important}
+.hero:before{background:linear-gradient(90deg,rgba(10,13,18,.88) 0%,rgba(10,13,18,.54) 52%,rgba(10,13,18,.12) 100%),linear-gradient(0deg,rgba(10,13,18,.62),transparent 62%)!important}
+.hero .eyebrow:before,.hero h1 span,.hero-bottom strong,.photo-card .label small,.platform-list span,.module .number,.module a,.image-band h2 span,.foot b{color:#b99aff!important}
+.hero .eyebrow:before{background:#8b5cf6!important}
+.hero h1 span{color:#c4aaff!important}
+.hero-bottom strong{color:#c4aaff!important}
+.trust{background:#e9e6ef!important}
+.trust span{color:#55505f!important}
+.trust strong{color:#17151d!important}
+.section.dark{background:#15171d!important}
+.kicker,.dark .kicker{color:#b99aff!important}
+.product-visual{background:#e8e8ed!important}
+.window-side{background:#171923!important}
+.window-side span:first-of-type{background:#343044!important;color:#c4aaff!important}
+.map-panel{background-color:#e4e6eb!important;background-image:linear-gradient(31deg,transparent 47%,#fff 48%,#fff 50%,transparent 51%),linear-gradient(115deg,transparent 42%,#fff 43%,#fff 45%,transparent 46%),linear-gradient(75deg,transparent 65%,#fff 66%,#fff 68%,transparent 69%)!important}
+.map-panel:before{border-top-color:#8b5cf6!important;border-right-color:#8b5cf6!important;border-bottom-color:#8b5cf6!important}
+.map-pin{background:#8b5cf6!important;border-color:#292337!important}
+.module{border-color:#55515e!important}
+.image-band{background-image:url('https://buscmms.com/blog/manage-post-2k26/uploads/bus-and-passenger-transport-fleet-management.jpg')!important;background-position:center 45%!important}
+.image-band:after{background:linear-gradient(90deg,#11131bcc,rgba(17,19,27,.3))!important}
+.image-band h2 span{color:#c4aaff!important}
+.final-cta{background:#e9e6ef!important}
+.final-cta h2{color:#17151d!important}
+.final-cta .btn{background:#8b5cf6!important;color:#fff!important}
+.photo-grid .photo-card.tall img{content:url('https://daimlerbuses-mbngw.scene7.com/is/image/daimlerbusesmbngw/25DT221_002-1%3A16x9?dpr=off&ts=1774615359022')}
+.photo-stack .photo-card:first-child img{content:url('https://www.daimlertruck.com/fileadmin/press/6/7/D673329/cms.jpeg')}
+.photo-stack .photo-card:last-child img{content:url('https://buscmms.com/blog/manage-post-2k26/uploads/bus-and-passenger-transport-fleet-management.jpg')}
+.industries .industry:nth-child(1) img{content:url('https://www.route-one.net/wp-content/uploads/2023/10/Neoplan-Tourliner-MY2024-1-1536x1025.jpg')}
+.industries .industry:nth-child(2) img{content:url('https://www.daimlertruck.com/fileadmin/press/6/7/D673329/cms.jpeg')}
+.industries .industry:nth-child(3) img{content:url('https://buscmms.com/blog/manage-post-2k26/uploads/bus-and-passenger-transport-fleet-management.jpg')}
+@media(max-width:600px){.nav nav{display:flex!important;flex-wrap:nowrap!important}.nav nav .home-link{color:#fff!important}}
