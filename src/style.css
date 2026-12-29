@@ -243,3 +243,22 @@
   .auth-card h1{font-size:22px;line-height:1.2}
   .auth-card p{font-size:13px;line-height:1.5}
 }
+
+/* Final mobile sign-in containment */
+html,body,#root{width:100%;max-width:100%;overflow-x:clip}
+.auth-wrap{width:100%;max-width:100vw;min-width:0;overflow-x:clip;padding-left:16px;padding-right:16px}
+.auth-card{width:100%;max-width:420px;min-width:0;padding:30px;overflow:hidden}
+.auth-card>*{max-width:100%;min-width:0;box-sizing:border-box}
+.auth-card .auth-logo{width:100%;max-width:100%;overflow:hidden}
+.auth-card .auth-logo img{width:min(100%,240px);max-width:100%;height:auto;object-fit:contain}
+.auth-card input,.auth-card button{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.auth-card p{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .auth-wrap{min-height:100svh;align-items:flex-start;padding:18px 14px 30px}
+ .auth-card{padding:22px 20px;width:100%;max-width:420px}
+ .auth-card .auth-logo img{width:min(100%,205px);max-width:205px}
+ .auth-card h1{font-size:22px;line-height:1.2}
+ .auth-card p{font-size:13px;line-height:1.5}
+ .auth-card input{height:48px}
+ .auth-card button{min-height:44px}
+}
