@@ -56,8 +56,11 @@ async function tomtomRoute(req, res) {
       computeTravelTimeFor: 'all',
       sectionType: 'traffic'
     });
+    // TomTom can return lane guidance and multiple announcement points when available.
+    params.append('sectionType', 'lanes');
+    params.set('instructionAnnouncementPoints', 'all');
 
-    // TomTom Maps Routing API v1 truck dimensions use centimetres and kilograms.
+    // TomTom Routing API v1 expects vehicle dimensions in metres and vehicle weights in kilograms.
     params.set('vehicleHeight', String(Number(vehicle.height_m)));
     params.set('vehicleWidth', String(Number(vehicle.width_m)));
     params.set('vehicleLength', String(Number(vehicle.length_m)));
@@ -106,8 +109,13 @@ async function tomtomRoute(req, res) {
         : 0;
       return {
         offset: pointIndex,
+        pointIndex,
         instruction: instruction.message || instruction.combinedMessage || instruction.maneuver || 'Continue',
-        routeDistance: cumulative[pointIndex]
+        routeDistance: cumulative[pointIndex],
+        announcementPoints: ['earlyWarningAnnouncement', 'mainAnnouncement', 'confirmationAnnouncement']
+          .map(key => instruction[key])
+          .filter(point => point?.point && Number.isInteger(point.pointIndex))
+          .map(point => ({ pointIndex: point.pointIndex, maneuver: point.maneuver, distanceInMeters: point.distanceInMeters, location: { latitude: point.point.latitude, longitude: point.point.longitude } }))
       };
     });
     const actionOffsets = actionPoints.map((action, index) => ({
@@ -117,6 +125,13 @@ async function tomtomRoute(req, res) {
     }));
 
     const summary = route.summary || {};
+    const laneGuidance = (route?.sections || [])
+      .filter(section => section.sectionType === 'LANES' && Array.isArray(section.lanes))
+      .map(section => ({
+        startPointIndex: section.startPointIndex,
+        endPointIndex: section.endPointIndex,
+        lanes: section.lanes.map(lane => ({ directions: lane.directions || [], follow: lane.follow || null }))
+      }));
     return res.status(200).json({
       provider: 'tomtom',
       transportMode: 'truck',
@@ -129,6 +144,7 @@ async function tomtomRoute(req, res) {
         weight_per_axle_kg: Number.isFinite(Number(vehicle.weight_per_axle_t)) ? Math.round(Number(vehicle.weight_per_axle_t) * 1000) : null
       },
       effectiveSettings: data.effectiveSettings || null,
+      laneGuidance,
       routes: [{
         sections: [{
           coordinates,
