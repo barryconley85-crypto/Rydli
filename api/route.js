@@ -50,16 +50,20 @@ async function tomtomRoute(req, res) {
       routeType: 'fastest',
       traffic: 'true',
       instructionsType: 'text',
+      coordinatePrecision: 'full',
+      report: 'effectiveSettings',
       language: 'en-GB',
       computeTravelTimeFor: 'all',
       sectionType: 'traffic'
     });
 
     // TomTom Maps Routing API v1 truck dimensions use centimetres and kilograms.
-    params.set('vehicleHeight', String(Math.round(Number(vehicle.height_m) * 100)));
-    params.set('vehicleWidth', String(Math.round(Number(vehicle.width_m) * 100)));
-    params.set('vehicleLength', String(Math.round(Number(vehicle.length_m) * 100)));
+    params.set('vehicleHeight', String(Number(vehicle.height_m)));
+    params.set('vehicleWidth', String(Number(vehicle.width_m)));
+    params.set('vehicleLength', String(Number(vehicle.length_m)));
     params.set('vehicleWeight', String(Math.round(Number(vehicle.current_weight_t) * 1000)));
+    if (Number.isFinite(Number(vehicle.weight_per_axle_t)) && Number(vehicle.weight_per_axle_t) > 0) params.set('vehicleAxleWeight', String(Math.round(Number(vehicle.weight_per_axle_t) * 1000)));
+    if (Number.isFinite(Number(vehicle.axle_count)) && Number(vehicle.axle_count) > 0) params.set('vehicleNumberOfAxles', String(Math.round(Number(vehicle.axle_count))));
 
     const url = 'https://api.tomtom.com/routing/1/calculateRoute/' +
       encodeURIComponent(origin + ':' + destination) + '/json?' + params.toString();
@@ -117,11 +121,14 @@ async function tomtomRoute(req, res) {
       provider: 'tomtom',
       transportMode: 'truck',
       vehicleProfileApplied: {
-        height_cm: Math.round(Number(vehicle.height_m) * 100),
-        width_cm: Math.round(Number(vehicle.width_m) * 100),
-        length_cm: Math.round(Number(vehicle.length_m) * 100),
-        current_weight_kg: Math.round(Number(vehicle.current_weight_t) * 1000)
+        height_m: Number(vehicle.height_m),
+        width_m: Number(vehicle.width_m),
+        length_m: Number(vehicle.length_m),
+        current_weight_kg: Math.round(Number(vehicle.current_weight_t) * 1000),
+        axle_count: Number(vehicle.axle_count) || null,
+        weight_per_axle_kg: Number.isFinite(Number(vehicle.weight_per_axle_t)) ? Math.round(Number(vehicle.weight_per_axle_t) * 1000) : null
       },
+      effectiveSettings: data.effectiveSettings || null,
       routes: [{
         sections: [{
           coordinates,
