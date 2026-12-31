@@ -89,7 +89,7 @@ function AuthScreen(){
   {mode!=='forgot'&&<label>Password<input type="password" minLength="8" required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signin'?'current-password':'new-password'}/></label>}
   {error&&<div className="error">{error}</div>}
   <button className="primary auth-submit" disabled={busy}>{busy?'Please wait…':mode==='signup'?(inviteToken?'Create passenger account':'Create driver account'):mode==='forgot'?'Send reset link':mode==='reset'?'Save new password':'Sign in'}</button>
-  {mode==='signin'&&<button type="button" className="secondary auth-submit" disabled={busy} onClick={()=>{setMode('forgot');setError('')}}>Forgot password?</button>}{mode==='signin'&&<button type="button" className="secondary auth-submit" disabled={busy} onClick={sendSecureLink}>Send secure sign-in link</button>
+  {mode==='signin'&&<button type="button" className="secondary auth-submit" disabled={busy} onClick={()=>{setMode('forgot');setError('')}}>Forgot password?</button>}{mode==='signin'&&<button type="button" className="secondary auth-submit" disabled={busy} onClick={sendSecureLink}>Send secure sign-in link</button>}
   {mode==='signin'&&<button type="button" className="secondary auth-submit" disabled={busy} onClick={()=>{setMode('signup');setError('')}}>{inviteToken?'New passenger? Create an account':'First time here? Set up driver access'}</button>}
   {mode!=='signin'&&<button type="button" className="secondary auth-submit" disabled={busy} onClick={()=>{setMode('signin');setError('')}}>{inviteToken?'Already have an account? Sign in':'Back to sign in'}</button>}
  </form></div>
