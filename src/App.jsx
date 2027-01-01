@@ -104,7 +104,7 @@ function PlatformOwnerPortal({user,operators,onRefresh,onOpen,onSignOut,error}) 
   const [a,m,u]=await Promise.all([supabase.rpc('platform_admin_operator_accounts'),supabase.rpc('platform_admin_memberships'),supabase.functions.invoke('platform-user-admin',{body:{action:'list'}})]);
   if(a.error)setLocalError('Could not load operator accounts: '+a.error.message);else setAccounts(Array.isArray(a.data)?a.data:[]);
   if(m.error)setLocalError(v=>v||('Could not load memberships: '+m.error.message));else setMembers(Array.isArray(m.data)?m.data:[]);
-  if(u.errorsetLocalError(v=>v||('Could not load user directory: '+u.error.message));else{setUserRows(u.data?.users||[]);setAuditRows(u.data?.audit||[])}
+  if(u.error)setLocalError(v=>v||('Could not load user directory: '+u.error.message));else{setUserRows(u.data?.users||[]);setAuditRows(u.data?.audit||[])}
   setLoading(false);
  }
  useEffect(()=>{loadPlatformData()},[]);
