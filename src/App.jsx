@@ -128,7 +128,21 @@ function PlatformOwnerPortal({user,operators,onRefresh,onOpen,onSignOut,error}) 
  const stat=(label,value,sub)=> <div className="stat"><div className="statlabel">{label}</div><strong>{value??0}</strong><small>{sub}</small></div>;
  const status=(v)=><span className={'pill '+(v==='active'?'green':v==='past_due'?'amber':v==='suspended'||v==='cancelled'?'red':'blue')}>{(v||'trialing').replace('_',' ')}</span>;
  const field=(label,key,type='text')=><label>{label}<input type={type} value={form[key]??''} onChange={e=>setField(key,e.target.value)}/></label>;
- return <div className="app">
+ return <div className="app"><style>{`
+.platform-drawer-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.5)}
+.platform-drawer{position:absolute;top:0;bottom:0;left:0;width:min(330px,88vw);background:#fff;padding:20px;display:flex;flex-direction:column;gap:9px;box-shadow:0 12px 40px #11182735}
+.platform-drawer .sectiontitle{margin:0 0 12px}
+.platform-drawer>button{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:8px;padding:13px;background:#f7f8fb;color:#344057;font-weight:650}
+.platform-drawer>button.selected{background:#eeeaff;color:#6554c5}
+.account-toolbar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 16px}
+.account-editor{margin-top:15px}
+.account-editor label{display:grid;gap:7px;margin:12px 0;color:#58647a;font-size:11px;font-weight:650}
+.account-editor input,.account-editor select,.account-editor textarea{width:100%;min-height:40px;border:1px solid #e2e6ee;border-radius:7px;padding:9px 11px;font:inherit;color:#253149;background:#fff}
+.account-editor textarea{resize:vertical}
+.pill.red{background:#fff0ee;color:#b94f47}
+.success.banner{background:#eaf7ef;color:#24784f;border:1px solid #d4efdf;padding:10px 13px;border-radius:7px;font-size:11px;margin:0 0 15px}
+@media(max-width:700px){.account-toolbar{align-items:flex-start;gap:10px;flex-direction:column}.account-editor .form-grid{grid-template-columns:1fr}.account-editor .sectiontitle{align-items:flex-start;flex-direction:column}.tablebox table{min-width:760px}}
+`}</style>
   <aside className="side"><div className="logo"><img className="rydli-full-logo" src="/rydli-logo-portal.svg?v=1" alt="Rydli"/></div><div className="tenant"><span className="tenantmark">R</span><span><b>Rydli Platform</b><small>Platform owner</small></span></div><div className="navgroup"><label>PLATFORM CONTROL</label>{nav.map(([label,mark])=><button key={label} className={view===label?'selected':''} onClick={()=>{setView(label);setSelected(null);setMenuOpen(false)}}><span style={{width:20,fontSize:17}}>{mark}</span>{label}</button>)}</div><div className="sidebottom"><div className="user"><span>{user.email?.slice(0,1).toUpperCase()}</span><div><b>{user.email}</b><small>Master administrator</small></div><button type="button" className="iconbtn" title="Sign out" onClick={onSignOut}><LogOut size={16}/></button></div></div></aside>
   <main><header><div style={{display:'flex',alignItems:'center',gap:10}}><button type="button" className="hamb" aria-label="Open menu" onClick={()=>setMenuOpen(v=>!v)}><Menu size={22}/></button><div className="breadcrumbs">Rydli <span>/</span> <b>{view}</b></div></div><div className="headright"><span className="connected"><i/> MASTER ACCESS</span><button className="iconbtn" onClick={()=>{onRefresh();loadPlatformData()}} title="Refresh"><RefreshCw size={16}/></button></div></header>
   {menuOpen&&<div className="platform-drawer-backdrop" onClick={()=>setMenuOpen(false)}><div className="platform-drawer" onClick={e=>e.stopPropagation()}><div className="sectiontitle"><h2>Rydli platform</h2><button className="iconbtn" onClick={()=>setMenuOpen(false)}>×</button></div>{nav.map(([label,mark])=><button key={label} className={view===label?'selected':''} onClick={()=>{setView(label);setSelected(null);setMenuOpen(false)}}><span>{mark}</span>{label}</button>)}<button onClick={onSignOut}>Sign out</button></div></div>}
