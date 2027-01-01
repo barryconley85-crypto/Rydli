@@ -85,7 +85,7 @@ function AuthScreen(){
  return <div className="auth-wrap"><form className="auth-card" onSubmit={submit}><div className="auth-logo"><img className="rydli-full-logo" src="/rydli-logo-light.svg?v=4" alt="Rydli" /></div><h1>{title}</h1><p>{description}</p>
   {mode==='signup'&&inviteToken&&<><label>First name<input required value={firstName} onChange={e=>setFirstName(e.target.value)} autoComplete="given-name"/></label><label>Last name<input required value={lastName} onChange={e=>setLastName(e.target.value)} autoComplete="family-name"/></label><label>Phone number<input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} autoComplete="tel"/></label></>}
   {mode!=='reset'&&<label>Email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></label>}
-  {mode!=='forgot'&&<label>Password<input type="password" minLength="12" required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signin'?'current-password':'new-password'}/></label>}
+  {mode!=='forgot'&&<label>Password<input type="password" minLength={mode==='signin'?undefined:12} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signin'?'current-password':'new-password'}/></label>}
   {error&&<div className="error">{error}</div>}
   <button className="primary auth-submit" disabled={busy}>{busy?'Please wait…':mode==='signup'?(inviteToken?'Create passenger account':'Create driver account'):mode==='forgot'?'Send reset link':mode==='reset'?'Save new password':'Sign in'}</button>
   {mode==='signin'&&<button type="button" className="secondary auth-submit" disabled={busy} onClick={()=>{setMode('forgot');setError('')}}>Forgot password?</button>}
